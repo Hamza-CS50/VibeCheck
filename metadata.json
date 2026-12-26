@@ -1,0 +1,6 @@
+{
+  "name": "VibeCheck",
+  "description": "A sleek, ambient OLED-dark AI chat web app powered by Gemini with real-time streaming, multimodal attachments, voice dictation, and responsive mobile-first design.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

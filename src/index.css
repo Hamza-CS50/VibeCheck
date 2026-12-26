@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-oled: #000000;
+  --color-surface: #151518;
+  --color-surface-elevated: #1c1c21;
+  --color-surface-hover: #24242b;
+  --color-ink: #f5f5f7;
+  --color-ink-muted: #9898a3;
+  --color-orchid: #e4b8ff;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom ultra-minimal dark scrollbars */
+.vc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.vc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.vc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.vc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+/* Tactile OLED surface sheen for cards & composers */
+.vc-card {
+  background: linear-gradient(180deg, rgba(31, 31, 36, 0.96) 0%, rgba(21, 21, 24, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 30px -16px rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.vc-card:hover {
+  background: linear-gradient(180deg, rgba(39, 39, 46, 0.98) 0%, rgba(26, 26, 30, 0.99) 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 18px 36px -16px rgba(0, 0, 0, 0.9);
+}
+
+.vc-composer {
+  background: linear-gradient(180deg, rgba(29, 29, 34, 0.96) 0%, rgba(20, 20, 23, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.085),
+    0 14px 36px -18px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.vc-composer-home:focus-within {
+  border-color: rgba(216, 180, 254, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 0 0 3px rgba(168, 85, 247, 0.14),
+    0 18px 42px -18px rgba(124, 58, 237, 0.35);
+}
+
+.vc-composer-chat:focus-within {
+  border-color: rgba(147, 197, 253, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 0 0 3px rgba(59, 130, 246, 0.16),
+    0 18px 42px -18px rgba(37, 99, 235, 0.35);
+}
+
+/* Shimmering orchid accent for user greeting name */
+.vc-name-gradient {
+  background: linear-gradient(110deg, #e9d5ff 0%, #c084fc 35%, #f5d0fe 55%, #d8b4fe 80%, #e9d5ff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vc-shimmer-text 7s ease-in-out infinite;
+}
+
+@keyframes vc-shimmer-text {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle anti-banding OLED grain overlay */
+.vc-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.32) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.032;
+}
+
+/* Live moving aurora orb keyframes (pure compositor transform + opacity!) */
+@keyframes vc-aurora-drift-a {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(8%, 6%, 0) scale(1.12) rotate(12deg);
+  }
+  66% {
+    transform: translate3d(-2%, 11%, 0) scale(0.96) rotate(-8deg);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes vc-aurora-drift-b {
+  0% {
+    transform: translate3d(6%, -2%, 0) scale(1.06) rotate(0deg);
+  }
+  38% {
+    transform: translate3d(-10%, 9%, 0) scale(0.94) rotate(-14deg);
+  }
+  72% {
+    transform: translate3d(4%, 13%, 0) scale(1.15) rotate(10deg);
+  }
+  100% {
+    transform: translate3d(6%, -2%, 0) scale(1.06) rotate(0deg);
+  }
+}
+
+@keyframes vc-aurora-drift-c {
+  0% {
+    transform: translate3d(0%, 2%, 0) scale(0.98);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(12%, -8%, 0) scale(1.18);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(0%, 2%, 0) scale(0.98);
+    opacity: 0.62;
+  }
+}
+
+@keyframes vc-aurora-wave {
+  0% {
+    transform: translate3d(-8%, 0, 0) scaleX(1.05);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) scaleX(1.16);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0) scaleX(1.05);
+    opacity: 0.55;
+  }
+}
+
+/* Choreographed UI entrances */
+@keyframes vc-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vc-drawer-in {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vc-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vc-msg-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vc-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes vc-pulse-bar {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.55);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.1);
+  }
+}
+
+.animate-vc-fade-up {
+  animation: vc-fade-up 520ms var(--ease-out-expo) both;
+}
+
+.animate-vc-fade-in {
+  animation: vc-fade-in 260ms var(--ease-out-expo) both;
+}
+
+.animate-vc-drawer-in {
+  animation: vc-drawer-in 360ms var(--ease-spring) both;
+}
+
+.animate-vc-modal-in {
+  animation: vc-modal-in 280ms var(--ease-out-expo) both;
+}
+
+.animate-vc-msg-in {
+  animation: vc-msg-in 420ms var(--ease-out-expo) both;
+}
+
+.animate-vc-pop {
+  animation: vc-pop 320ms var(--ease-spring);
+}
+
+@keyframes vc-cursor-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0.2;
+  }
+}
+
+.animate-vc-cursor {
+  animation: vc-cursor-blink 950ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vc-fade-up,
+  .animate-vc-fade-in,
+  .animate-vc-drawer-in,
+  .animate-vc-modal-in,
+  .animate-vc-msg-in,
+  .animate-vc-pop,
+  .animate-vc-cursor,
+  .vc-name-gradient {
+    animation: none !important;
+  }
+
+  .vc-aurora-orb {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
